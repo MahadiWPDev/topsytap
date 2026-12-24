@@ -8,7 +8,7 @@
 
 Designed specifically to give free themes (**Hello Elementor, Astra, GeneratePress, and Kadence**) complete, update-safe header and footer customization without layout breakage.
 
-**Current version:** 1.0.2 (dev builds were numbered 0.0.x; 1.0.2 is the WordPress.org submission build) · **Requires:** WordPress 6.0 or later, PHP 7.4 or later · **License:** GPL-2.0-or-later
+**Current version:** 1.0.4 (dev builds were numbered 0.0.x; 1.0.x builds are the WordPress.org submission line) · **Requires:** WordPress 6.0 or later, PHP 7.4 or later · **License:** GPL-2.0-or-later
 
 ## Why TopsyTap Exists
 
@@ -54,8 +54,8 @@ TopsyTap is under active development. New versions land step by step, each one t
   - Spacer (adjustable pixel width)
   - Divider (vertical separator line with height and color)
   - WooCommerce Cart (live count badge and optional subtotal, refreshed automatically after AJAX add to cart; hidden when WooCommerce is inactive)
-  - Wishlist Link (custom URL, optional count badge)
-  - Compare Link (custom URL, optional count badge)
+  - Wishlist Link (custom URL, optional count badge shown only when a theme or plugin supplies a count through the `topsytap_wishlist_count` filter)
+  - Compare Link (custom URL, optional count badge shown only when a theme or plugin supplies a count through the `topsytap_compare_count` filter)
   - My Account Link (WooCommerce My Account page, or WordPress profile/login)
   - Custom Text (short rich text with color and font size controls)
 - **Dynamic CSS Generation:**
@@ -78,6 +78,13 @@ TopsyTap is under active development. New versions land step by step, each one t
 4. Open **TopsyTap > Header** and click **Edit** on the Main Header to design your visual header in the builder.
 5. For the footer, open **TopsyTap > Footer** and pick a ready made template (or **Create blank footer**); it opens in the Elementor editor, ready to customize. Press **Make live** on the Footer screen when the design is ready.
 ## Changelog
+
+### 1.0.4
+- Menu fallback and builder warning, legacy mega menu templates, empty footer handling, private footer designs, one live footer enforcement, safer assignments and uninstall cleanup. Widget fixes: unique element ids, legacy templates in the Elementor Template element, complete Style settings, desktop burger hint, one-line site name logo. Follow-up fixes: text-only live footers render their content, footer presets use example contact details, template feeds and embeds are blocked, empty mega menu templates warn the owner instead of showing a blank panel, wishlist and compare badges only show a count supplied through a filter, and import, migration and uninstall cleanup are stricter.
+
+### 1.0.3
+- Fixed the footer Edit with Elementor screen loading forever on some sites: the template post type is registered before rewrite rules are flushed on activation, and existing installs flush once automatically.
+
 
 ### 1.0.2
 - Removed the AI Prompt page, its menu entry and the AI Prompt buttons in the builder. The interface is now Templates, Header and Footer only, simpler and easier to find everything.

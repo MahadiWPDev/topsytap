@@ -4,7 +4,7 @@ Tags: header builder, footer builder, mega menu, sticky header, templates
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.0.4
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,7 +14,7 @@ Visual header, footer, mega menu and layout builder. Ready-made designs, separat
 
 TopsyTap is a visual header, footer, mega menu and layout builder for WordPress. Pick a ready-made design, customize it a little, and make it live on your website in one click. No coding needed, and the settings stay simple and easy to find.
 
-The header is built in its own friendly builder: three rows (top, main and bottom), each with left, center and right zones, and 16 elements you can place anywhere: logo, main menu with dropdown and mega menu, categories menu, call button, search, social icons, call-to-action button, mobile burger menu, Elementor template block, spacer, divider, cart, wishlist, compare, account and text.
+The header goes live on activation and replaces your theme header; the footer only replaces your theme footer after you press Make live. The header is built in its own friendly builder: three rows (top, main and bottom), each with left, center and right zones, and 16 elements you can place anywhere: logo, main menu with dropdown and mega menu, categories menu, call button, search, social icons, call-to-action button, mobile burger menu, Elementor template block, spacer, divider, cart, wishlist, compare, account and text. Wishlist and compare count badges appear only when a theme or plugin supplies a count through the topsytap_wishlist_count or topsytap_compare_count filter.
 
 Desktop, tablet and mobile each have their own layout and settings, including a separate sticky header design per device. Build several headers and assign them to specific pages, posts, products or whole content types. Edit on the frontend while seeing the real page live, before anything is published.
 
@@ -35,7 +35,7 @@ TopsyTap stores and prints no user CSS; extra CSS belongs in Appearance > Custom
 
 = Does TopsyTap replace my theme header and footer? =
 
-Only the parts you set live. Your theme footer stays until you make a TopsyTap footer live, and it returns if you switch the TopsyTap footer off.
+The TopsyTap header goes live as soon as the plugin is activated, replacing your theme header. There is no separate header on/off switch; deactivate TopsyTap and your theme header returns. The footer works the other way: your theme footer stays until you make a TopsyTap footer live, and it returns if you switch the TopsyTap footer off.
 
 = Do I need Elementor? =
 
@@ -50,6 +50,12 @@ Yes. Each device has its own layout, elements, colors and sticky header design.
 In Appearance > Customize > Additional CSS, the built-in WordPress CSS editor.
 
 == Changelog ==
+
+= 1.0.4 =
+* Menu fallback and builder warning, legacy mega menu templates, empty footer handling, private footer designs, one live footer enforcement, safer assignments and uninstall cleanup. Widget fixes: unique element ids, legacy templates in the Elementor Template element, complete Style settings, desktop burger hint, one-line site name logo.
+
+= 1.0.3 =
+* Fixed the footer Edit with Elementor screen loading forever on some sites.
 
 = 1.0.2 =
 * Removed the AI Prompt page and its builder buttons, keeping the interface simpler.
