@@ -37,7 +37,7 @@ jobs:
           sha256sum --check ../svn-upload/SHA256SUMS.txt
           find trunk tags assets -type f | sort; echo "File count: $(find trunk tags assets -type f | wc -l)"
           grep -q "^Stable tag: 1.0.5" trunk/readme.txt
-          grep -q "Version: 1.0.5" trunk/topsytap.php
+          grep -Eq "Version:[[:space:]]+1\.0\.5" trunk/topsytap.php
           diff -r trunk tags/1.0.5
       - name: Add new files to SVN
         run: |
