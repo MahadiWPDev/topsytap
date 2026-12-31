@@ -1,0 +1,52 @@
+name: WordPress.org SVN release 1.0.5
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: wporg-svn-release
+  cancel-in-progress: false
+jobs:
+  svn-release:
+    runs-on: ubuntu-latest
+    env:
+      SVN_URL: https://plugins.svn.wordpress.org/topsytap/
+      SVN_USERNAME: devmahadi
+      WPORG_SVN_PASSWORD: ${{ secrets.WPORG_SVN_PASSWORD }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Check secret is set
+        run: |
+          if [ -z "$WPORG_SVN_PASSWORD" ]; then echo "::error::Secret WPORG_SVN_PASSWORD is not set."; exit 1; fi
+      - name: Install Subversion
+        run: sudo apt-get update && sudo apt-get install -y subversion rsync
+      - name: Check out WordPress.org SVN
+        run: svn checkout "$SVN_URL" svn-wc --username "$SVN_USERNAME" --password "$WPORG_SVN_PASSWORD" --non-interactive --no-auth-cache
+      - name: Copy prepared release files
+        run: |
+          rsync -a --delete svn-upload/trunk/ svn-wc/trunk/
+          mkdir -p svn-wc/tags/1.0.5
+          rsync -a --delete svn-upload/tags/1.0.5/ svn-wc/tags/1.0.5/
+          mkdir -p decoded-assets
+          for f in svn-upload/assets/*.png.b64; do base64 --decode "$f" > "decoded-assets/$(basename "$f" .b64)"; done
+          rsync -a --delete decoded-assets/ svn-wc/assets/
+      - name: Verify release files
+        run: |
+          cd svn-wc
+          sha256sum --check ../svn-upload/SHA256SUMS.txt
+          test "$(find trunk tags assets -type f | wc -l)" -eq 80
+          grep -q "^Stable tag: 1.0.5" trunk/readme.txt
+          grep -q "Version: 1.0.5" trunk/topsytap.php
+          diff -r trunk tags/1.0.5
+      - name: Add new files to SVN
+        run: |
+          cd svn-wc
+          svn add --force trunk tags assets
+          svn status
+      - name: Commit to WordPress.org SVN
+        run: |
+          cd svn-wc
+          if [ -z "$(svn status)" ]; then echo "Nothing to commit."; exit 0; fi
+          svn commit -m "Release 1.0.5" --username "$SVN_USERNAME" --password "$WPORG_SVN_PASSWORD" --non-interactive --no-auth-cache
+          svn info "$SVN_URL" --username "$SVN_USERNAME" --password "$WPORG_SVN_PASSWORD" --non-interactive --no-auth-cache
