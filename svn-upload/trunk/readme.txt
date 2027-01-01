@@ -56,6 +56,15 @@ TopsyTap only contacts an external service when the site owner picks a Google fo
 * Google Fonts terms: https://developers.google.com/fonts/terms
 * Google privacy policy: https://policies.google.com/privacy
 
+== Screenshots ==
+
+1. Add any element in one click, 16 elements to choose from.
+2. Drag and drop elements to reorder, no code needed.
+3. Separate desktop, tablet and mobile layouts, switch in one click.
+4. Turn any menu item into a mega menu, live on your site.
+5. Add your logo from the media library, size and link included.
+6. Style any widget visually, button style, colors, fonts and spacing.
+
 == Changelog ==
 
 = 1.0.5 =
